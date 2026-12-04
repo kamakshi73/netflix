@@ -3,678 +3,628 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Netflix Bootcamp</title>
+    <title>Netflix</title>
     <link rel="stylesheet" href="netflix.css" />
-    <!-- Font-awesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   </head>
   <body>
     <!-- Navigation -->
-    <nav class="navbar">
-      <div class="navbar-brand">
-        <img
-          src="https://images.ctfassets.net/4cd45et68cgf/4nBnsuPq03diC5eHXnQYx/d48a4664cdc48b6065b0be2d0c7bc388/Netflix-Logo.jpg"
-          alt="Netflix image"
-          class="logo"
-        />
+    <nav class="navbar" id="navbar">
+      <div class="navbar-left">
+        <a href="#" class="logo" aria-label="Netflix home">NETFLIX</a>
+        <button class="browse-toggle" id="browseToggle" aria-label="Browse">Browse <i class="fa-solid fa-caret-down"></i></button>
+        <div class="navbar-nav" id="navLinks">
+          <a href="#" class="nav-link active" data-view="home">Home</a>
+          <a href="#tv" class="nav-link" data-view="tv">TV Shows</a>
+          <a href="#movies" class="nav-link" data-view="movies">Movies</a>
+          <a href="#new" class="nav-link" data-view="new">New &amp; Popular</a>
+          <a href="#mylist" class="nav-link" data-view="mylist">My List</a>
+        </div>
       </div>
-      <div class="navbar-nav">
-        <a href="#" class="nav-link">Home</a>
-        <a href="#" class="nav-link">Tv Shows</a>
-        <a href="#" class="nav-link">Movies</a>
-        <a href="#" class="nav-link">New & Popular</a>
-        <a href="#" class="nav-link">My Lists</a>
-      </div>
-      <div class="navbar-right">
-        
-         <!--search-->
-        <i class="fas fa-search"></i>
-        <input type="text" id="searchInput" placeholder="Search here..." />
-          
-            <p id="result"></p>
-        <!--bell icon-->
-        <i class="fas fa-bell"></i>
-        <div class="notification-container" onclick="clearNotifications()">
-    <span class="badge" id="notifCount"></span>
-  </div>
 
-  <p id="message"></p>
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png"
-          alt="Profile image"
-          class="profile-icon"
-        />
-        <link rel="profile" href="profile-details.html" />
+      <div class="navbar-right">
+        <!-- Search -->
+        <div class="search-box" id="searchBox">
+          <button class="icon-btn" id="searchBtn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <input type="text" id="searchInput" placeholder="Titles, genres" autocomplete="off" />
+        </div>
+
+        <!-- Notifications -->
+        <div class="dropdown-wrap" id="bellWrap">
+          <button class="icon-btn bell" id="bellBtn" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="badge" id="notifCount">3</span>
+          </button>
+          <div class="dropdown notif-dropdown" id="notifMenu">
+            <div class="notif-item"><strong>New Arrival</strong><span>Pushpa 1 is now streaming.</span></div>
+            <div class="notif-item"><strong>Top Pick for You</strong><span>The Dark Knight is 99% match.</span></div>
+            <div class="notif-item"><strong>Coming Soon</strong><span>New releases are added every Friday.</span></div>
+            <button class="notif-clear" id="clearNotif">Clear all</button>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="dropdown-wrap" id="profileWrap">
+          <button class="profile-btn" id="profileBtn" aria-label="Profile menu">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile" class="profile-icon" />
+            <i class="fa-solid fa-caret-down"></i>
+          </button>
+          <div class="dropdown profile-dropdown" id="profileMenu">
+            <a href="profile-details.html">Manage Profiles</a>
+            <a href="profile-details.html">Account</a>
+            <a href="#">Help Center</a>
+            <a href="#" class="signout">Sign out of Netflix</a>
+          </div>
+        </div>
       </div>
     </nav>
 
-    <!-- hero Section -->
-    <header class="hero">
+    <!-- Hero -->
+    <header class="hero" id="hero">
       <div class="hero-content">
+        <div class="hero-tag"><span class="netflix-n">N</span> FILM</div>
         <h1 class="hero-title">PUSHPA 1</h1>
         <p class="hero-description">
-          A powerful smuggler goes head-to-head with a vengeful enemy 
-          while controlling politics and managing high-stakes confrontations.
-          A public apology sparks a rense showdown,culminating in a challenge.
+          A powerful smuggler goes head-to-head with a vengeful enemy while controlling politics
+          and managing high-stakes confrontations. A public apology sparks a tense showdown,
+          culminating in a challenge.
         </p>
-        <div class="hero-button">
-          <button class="btn btn-play" pos="absolute"><i class="fa fa-play"></i>Play</button>
-          <button class="btn btn-more-info">
-            <i class="fa fa-info-circle"></i>More info
-          </button>
+        <div class="hero-buttons">
+          <button class="btn btn-play" id="heroPlay"><i class="fa-solid fa-play"></i> Play</button>
+          <button class="btn btn-more-info" id="heroInfo"><i class="fa-solid fa-circle-info"></i> More Info</button>
         </div>
       </div>
+      <div class="hero-rating">16+</div>
     </header>
 
-    <!-- Movie row -->
-    <div class="container">
-      <section class="content-section">
-        <h2 class="section-title">TELUGU movies</h2>
+    <main class="container" id="main">
+      <!-- Section banner (TV Shows / Movies / New & Popular / My List) -->
+      <div class="section-banner" id="sectionBanner" hidden>
+        <h1 id="bannerTitle"></h1>
+        <p id="bannerDesc"></p>
+        <div class="banner-chips" id="bannerChips"></div>
+      </div>
 
-        <div class="content-row">
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://i.ytimg.com/vi/kAtfaaUgDRU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBY9UIHXukbJRaud1PeYKbr4ZfSuA" alt="HIT-3" />
-            <div class="netflix-badge">N</div>
-
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">HIT-3</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://rukminim3.flixcart.com/image/850/1000/kzygpzk0/poster/r/q/s/large-movie-bahubali-2-posters-on-large-print-36x24-inches-original-imagbukjsjtksjsg.jpeg?q=20&crop=false" alt="bahubali" />
-            <div class="netflix-badge">N</div>
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">bahubali</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://m.media-amazon.com/images/M/MV5BODczOWFlMDMtNjRkZi00YTFkLTg3MzktMDBkMjFkMGE5MWRlXkEyXkFqcGc@._V1_.jpg" alt="Dasara" />
-            <div class="netflix-badge">N</div>
-
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">Dasara</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://images.t2online.in/cdn-cgi/image/width=1280,quality=70/https://apis.t2online.in/image/journal/article.jpg?img_id=1459264&t=1747729828517" alt="WAR-2" />
-            <div class="netflix-badge">N</div>
-
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">WAR-2</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReJKXShU3FrCIRn9272yY9q_XaEcsPdRorKg&s"alt="When Life Gives You Tangerines" />
-            <div class="netflix-badge">N</div>
-
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">Anaganaga</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <!-- Search results -->
+      <section class="search-results" id="searchResults" hidden>
+        <h2 class="results-title">Results for <span id="resultsQuery"></span></h2>
+        <p class="results-count" id="resultsCount"></p>
+        <div class="results-grid" id="resultsGrid"></div>
+        <div class="no-results" id="noResults" hidden>
+          <p>Your search didn't match any titles.</p>
+          <p class="suggest">Try: <button class="chip" data-q="action">action</button> <button class="chip" data-q="romance">romance</button> <button class="chip" data-q="telugu">telugu</button> <button class="chip" data-q="thriller">thriller</button></p>
         </div>
       </section>
-    </div>
 
-    <!-- Movie row -->
-    <div class="container">
-      <section class="content-section">
-        <h2 class="section-title">HINDI movies</h2>
+      <p class="empty-list" id="emptyList" hidden>Your list is empty. Tap the + on any title to add it here.</p>
 
-        <div class="content-row">
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/202004/ok-jaanu.jpeg" alt="OK Janu" />
-            <div class="netflix-badge">N</div>
-
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">OK Janu</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://m.media-amazon.com/images/M/MV5BM2UwZTNkMmItYmYzOS00MTk3LTg3NDgtNzg5ZjYxNTIzNzY4XkEyXkFqcGc@._V1_.jpg" alt="MS Dhoni" />
-            <div class="netflix-badge">N</div>
-
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">MS Dhoni</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://lh6.googleusercontent.com/proxy/xd9a0XpxQYHuOaPpAjlFkM0FR_J1OUy7TZzq0ClkDxmB5uaNPlSXCys6NvKy62xyd2l3OzDBxm44Ddv8qgBtwydnFv7inJ7G-0TNhKKxWpKa7jI" pos="center" alt="DHOOM 2" />
-            <div class="netflix-badge">N</div>
-
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">DHOOM 2</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAaQ1YuqhEm2QmMKS3RP1CodO0v9conbN8Mg&s" alt="Dil Bechara" />
-            <div class="netflix-badge">N</div>
-
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">Dil Bechara</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://m.media-amazon.com/images/M/MV5BYmJiYzZhOTktNGIzNy00YjljLWI3ZDgtZGU2YWMzNGQ1YjQ5XkEyXkFqcGc@._V1_.jpg" alt="FIGHTER" />
-            <div class="netflix-badge">N</div>
-
-            <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
-              </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">FIGHTER</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <section class="content-section" id="mylist" data-group="mylist" hidden>
+        <div class="section-head"><h2 class="section-title">My List</h2><span class="section-count" id="myListCount"></span></div>
+        <div class="row-wrap">
+          <button class="handle handle-left" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="content-row" id="myListRow"></div>
+          <button class="handle handle-right" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
       </section>
-    </div>
 
-    <!-- Movie row -->
-    <div class="container">
-      <section class="content-section">
-        <h2 class="section-title">NEW movies</h2>
-
+    <section class="content-section" id="sec-telugu" data-group="movies">
+      <div class="section-head">
+        <h2 class="section-title">Telugu Movies</h2>
+        <span class="section-count">5 titles</span>
+      </div>
+      <p class="section-desc">Blockbuster Telugu cinema: action, drama and epics.</p>
+      <div class="row-wrap">
+        <button class="handle handle-left" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="content-row">
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/hi-nanna-et00364503-1701678655.jpg" alt="HI Nanna" />
-            <div class="netflix-badge">N</div>
-
+          <article class="content-card" data-title="HIT-3" data-genres="Action • Thriller • Crime" data-rating="18+" data-match="97% Match" data-category="Telugu Movies" data-group="movies" tabindex="0">
+            <img src="https://i.ytimg.com/vi/kAtfaaUgDRU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&amp;rs=AOn4CLBY9UIHXukbJRaud1PeYKbr4ZfSuA" alt="HIT-3" loading="lazy" />
+            <span class="card-fallback">HIT-3</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">HIT-3</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play HIT-3"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add HIT-3 to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like HIT-3"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about HIT-3"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">HI Nanna</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">97% Match</span>
+                <span class="info-badge">18+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Action • Thriller • Crime</div>
             </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://upload.wikimedia.org/wikipedia/en/3/34/Test_%282025_film%29.jpg" alt="TEST" />
-            <div class="netflix-badge">N</div>
-
+          </article>
+          <article class="content-card" data-title="Bahubali" data-genres="Epic • Action • Drama" data-rating="13+" data-match="98% Match" data-category="Telugu Movies" data-group="movies" tabindex="0">
+            <img src="https://rukminim3.flixcart.com/image/850/1000/kzygpzk0/poster/r/q/s/large-movie-bahubali-2-posters-on-large-print-36x24-inches-original-imagbukjsjtksjsg.jpeg?q=20&amp;crop=false" alt="Bahubali" loading="lazy" />
+            <span class="card-fallback">Bahubali</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">Bahubali</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Bahubali"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Bahubali to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Bahubali"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Bahubali"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">TEST</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">98% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Epic • Action • Drama</div>
             </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://media.assettype.com/cinemaexpress%2F2025-04-26%2Fey9enxpa%2FSingle.jpg?w=480&auto=format%2Ccompress&fit=max" alt="Single" />
-            <div class="netflix-badge">N</div>
-
+          </article>
+          <article class="content-card" data-title="Dasara" data-genres="Action • Drama" data-rating="16+" data-match="94% Match" data-category="Telugu Movies" data-group="movies" tabindex="0">
+            <img src="https://m.media-amazon.com/images/M/MV5BODczOWFlMDMtNjRkZi00YTFkLTg3MzktMDBkMjFkMGE5MWRlXkEyXkFqcGc@._V1_.jpg" alt="Dasara" loading="lazy" />
+            <span class="card-fallback">Dasara</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">Dasara</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Dasara"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Dasara to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Dasara"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Dasara"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">Single</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">94% Match</span>
+                <span class="info-badge">16+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Action • Drama</div>
             </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://i.pinimg.com/736x/fb/55/dc/fb55dc632b7a7ffbabf104b1208b27fc.jpg" alt="Kalki" />
-            <div class="netflix-badge">N</div>
-
+          </article>
+          <article class="content-card" data-title="WAR-2" data-genres="Action • Spy • Thriller" data-rating="16+" data-match="92% Match" data-category="Telugu Movies" data-group="movies" tabindex="0">
+            <img src="https://images.t2online.in/cdn-cgi/image/width=1280,quality=70/https://apis.t2online.in/image/journal/article.jpg?img_id=1459264&amp;t=1747729828517" alt="WAR-2" loading="lazy" />
+            <span class="card-fallback">WAR-2</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">WAR-2</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play WAR-2"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add WAR-2 to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like WAR-2"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about WAR-2"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">Kalki</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">92% Match</span>
+                <span class="info-badge">16+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Action • Spy • Thriller</div>
             </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://w0.peakpx.com/wallpaper/720/8/HD-wallpaper-vijay-master-movie-poster.jpg" alt="Master" />
-            <div class="netflix-badge">N</div>
-
+          </article>
+          <article class="content-card" data-title="Anaganaga" data-genres="Drama • Family" data-rating="13+" data-match="93% Match" data-category="Telugu Movies" data-group="movies" tabindex="0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReJKXShU3FrCIRn9272yY9q_XaEcsPdRorKg&amp;s" alt="Anaganaga" loading="lazy" />
+            <span class="card-fallback">Anaganaga</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">Anaganaga</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Anaganaga"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Anaganaga to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Anaganaga"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Anaganaga"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">Master</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">93% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Drama • Family</div>
             </div>
-          </div>
+          </article>
         </div>
-      </section>
-    </div>
+        <button class="handle handle-right" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
 
-    <!-- Movie row -->
-    <div class="container">
-      <section class="content-section">
-        <h2 class="section-title">TV Shows</h2>
-
+    <section class="content-section" id="sec-hindi" data-group="movies">
+      <div class="section-head">
+        <h2 class="section-title">Hindi Movies</h2>
+        <span class="section-count">5 titles</span>
+      </div>
+      <p class="section-desc">Bollywood favourites: romance, biopics and big-screen action.</p>
+      <div class="row-wrap">
+        <button class="handle handle-left" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
         <div class="content-row">
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://images.jdmagicbox.com/comp/jd_social/news/2018jul05/image-591-4afc07.jpg" alt="Avengers" />
-            <div class="netflix-badge">N</div>
-
+          <article class="content-card" data-title="OK Janu" data-genres="Romance • Drama" data-rating="16+" data-match="91% Match" data-category="Hindi Movies" data-group="movies" tabindex="0">
+            <img src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/202004/ok-jaanu.jpeg" alt="OK Janu" loading="lazy" />
+            <span class="card-fallback">OK Janu</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">OK Janu</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play OK Janu"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add OK Janu to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like OK Janu"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about OK Janu"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">Avengers</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">91% Match</span>
+                <span class="info-badge">16+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Romance • Drama</div>
             </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://bollywoodnewscast.com/wp-content/uploads/2024/11/e28bf035b32ddb7b8a03947ee1af0960.jpg" alt="MONEY Heist s1" />
-            <div class="netflix-badge">N</div>
-
+          </article>
+          <article class="content-card" data-title="MS Dhoni" data-genres="Biopic • Sports" data-rating="13+" data-match="96% Match" data-category="Hindi Movies" data-group="movies" tabindex="0">
+            <img src="https://m.media-amazon.com/images/M/MV5BM2UwZTNkMmItYmYzOS00MTk3LTg3NDgtNzg5ZjYxNTIzNzY4XkEyXkFqcGc@._V1_.jpg" alt="MS Dhoni" loading="lazy" />
+            <span class="card-fallback">MS Dhoni</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">MS Dhoni</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play MS Dhoni"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add MS Dhoni to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like MS Dhoni"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about MS Dhoni"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">MONEY Heist s1</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">96% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Biopic • Sports</div>
             </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://i.ytimg.com/vi/2o0o-7WJQfw/maxresdefault.jpg" alt="Touch me not" />
-            
-            <div class="netflix-badge">N</div>
-
+          </article>
+          <article class="content-card" data-title="DHOOM 2" data-genres="Action • Heist • Thriller" data-rating="13+" data-match="95% Match" data-category="Hindi Movies" data-group="movies" tabindex="0">
+            <img src="https://lh6.googleusercontent.com/proxy/xd9a0XpxQYHuOaPpAjlFkM0FR_J1OUy7TZzq0ClkDxmB5uaNPlSXCys6NvKy62xyd2l3OzDBxm44Ddv8qgBtwydnFv7inJ7G-0TNhKKxWpKa7jI" alt="DHOOM 2" loading="lazy" />
+            <span class="card-fallback">DHOOM 2</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">DHOOM 2</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play DHOOM 2"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add DHOOM 2 to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like DHOOM 2"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about DHOOM 2"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">touch me not</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">95% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Action • Heist • Thriller</div>
             </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://i.pinimg.com/736x/ca/d9/92/cad992f25a337b9ee4d742e9d7a4ffa5.jpg" alt="Avatar" />
-            <div class="netflix-badge">N</div>
-
+          </article>
+          <article class="content-card" data-title="Dil Bechara" data-genres="Romance • Drama" data-rating="13+" data-match="94% Match" data-category="Hindi Movies" data-group="movies" tabindex="0">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAaQ1YuqhEm2QmMKS3RP1CodO0v9conbN8Mg&amp;s" alt="Dil Bechara" loading="lazy" />
+            <span class="card-fallback">Dil Bechara</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">Dil Bechara</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Dil Bechara"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Dil Bechara to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Dil Bechara"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Dil Bechara"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">Avatar</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">94% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Romance • Drama</div>
             </div>
-          </div>
-
-          <!-- Cards -->
-          <div class="content-card">
-            <img src="https://images-cdn.ubuy.co.in/651b547adec671093957a252-batman-the-dark-knight-framed-movie.jpg" alt="the dark knight" />
-            <div class="netflix-badge">N</div>
-
+          </article>
+          <article class="content-card" data-title="Fighter" data-genres="Action • Aerial • Drama" data-rating="13+" data-match="93% Match" data-category="Hindi Movies" data-group="movies" tabindex="0">
+            <img src="https://m.media-amazon.com/images/M/MV5BYmJiYzZhOTktNGIzNy00YjljLWI3ZDgtZGU2YWMzNGQ1YjQ5XkEyXkFqcGc@._V1_.jpg" alt="Fighter" loading="lazy" />
+            <span class="card-fallback">Fighter</span>
+            <span class="netflix-badge">N</span>
             <div class="card-overlay">
-              <div class="overlay-top">
-                <div class="netflix-badge">N</div>
+              <div class="overlay-title">Fighter</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Fighter"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Fighter to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Fighter"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Fighter"><i class="fa-solid fa-chevron-down"></i></button>
               </div>
-              <div class="overlay-bottom">
-                <div class="overlay-title">The dark knight</div>
-                <div class="overlay-controls">
-                  <div class="control-btn play-btn"></div>
-                  <div class="control-btn check-btn"></div>
-                  <div class="control-btn thumbs-btn"></div>
-                  <div class="control-btn more-btn"></div>
-                </div>
-                <div class="overlay-info">
-                  <div class="info-badge">TV-MA</div>
-                  <div class="info-badge">Limited Series</div>
-                  <div class="info-badge">HD</div>
-                </div>
+              <div class="overlay-info">
+                <span class="match">93% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
               </div>
+              <div class="overlay-genres">Action • Aerial • Drama</div>
             </div>
-          </div>
+          </article>
         </div>
-      </section>
+        <button class="handle handle-right" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <section class="content-section" id="sec-new" data-group="new">
+      <div class="section-head">
+        <h2 class="section-title">New Releases</h2>
+        <span class="section-count">5 titles</span>
+      </div>
+      <p class="section-desc">Fresh arrivals and popular picks that everyone is talking about.</p>
+      <div class="row-wrap">
+        <button class="handle handle-left" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="content-row">
+          <article class="content-card" data-title="Hi Nanna" data-genres="Family • Romance • Drama" data-rating="13+" data-match="95% Match" data-category="New Releases" data-group="new" tabindex="0">
+            <img src="https://assets-in.bmscdn.com/iedb/movies/images/mobile/thumbnail/xlarge/hi-nanna-et00364503-1701678655.jpg" alt="Hi Nanna" loading="lazy" />
+            <span class="card-fallback">Hi Nanna</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">Hi Nanna</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Hi Nanna"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Hi Nanna to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Hi Nanna"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Hi Nanna"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">95% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Family • Romance • Drama</div>
+            </div>
+          </article>
+          <article class="content-card" data-title="Test" data-genres="Sports • Drama" data-rating="13+" data-match="90% Match" data-category="New Releases" data-group="new" tabindex="0">
+            <img src="https://upload.wikimedia.org/wikipedia/en/3/34/Test_%282025_film%29.jpg" alt="Test" loading="lazy" />
+            <span class="card-fallback">Test</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">Test</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Test"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Test to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Test"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Test"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">90% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Sports • Drama</div>
+            </div>
+          </article>
+          <article class="content-card" data-title="Single" data-genres="Comedy • Romance" data-rating="13+" data-match="89% Match" data-category="New Releases" data-group="new" tabindex="0">
+            <img src="https://media.assettype.com/cinemaexpress%2F2025-04-26%2Fey9enxpa%2FSingle.jpg?w=480&amp;auto=format%2Ccompress&amp;fit=max" alt="Single" loading="lazy" />
+            <span class="card-fallback">Single</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">Single</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Single"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Single to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Single"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Single"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">89% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Comedy • Romance</div>
+            </div>
+          </article>
+          <article class="content-card" data-title="Kalki" data-genres="Sci-Fi • Epic • Action" data-rating="13+" data-match="96% Match" data-category="New Releases" data-group="new" tabindex="0">
+            <img src="https://i.pinimg.com/736x/fb/55/dc/fb55dc632b7a7ffbabf104b1208b27fc.jpg" alt="Kalki" loading="lazy" />
+            <span class="card-fallback">Kalki</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">Kalki</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Kalki"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Kalki to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Kalki"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Kalki"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">96% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Sci-Fi • Epic • Action</div>
+            </div>
+          </article>
+          <article class="content-card" data-title="Master" data-genres="Action • Thriller" data-rating="16+" data-match="92% Match" data-category="New Releases" data-group="new" tabindex="0">
+            <img src="https://w0.peakpx.com/wallpaper/720/8/HD-wallpaper-vijay-master-movie-poster.jpg" alt="Master" loading="lazy" />
+            <span class="card-fallback">Master</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">Master</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Master"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Master to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Master"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Master"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">92% Match</span>
+                <span class="info-badge">16+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Action • Thriller</div>
+            </div>
+          </article>
+        </div>
+        <button class="handle handle-right" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <section class="content-section" id="sec-tv" data-group="tv">
+      <div class="section-head">
+        <h2 class="section-title">TV Shows &amp; Series</h2>
+        <span class="section-count">5 titles</span>
+      </div>
+      <p class="section-desc">Binge-worthy series and franchise favourites.</p>
+      <div class="row-wrap">
+        <button class="handle handle-left" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="content-row">
+          <article class="content-card" data-title="Avengers" data-genres="Superhero • Action • Sci-Fi" data-rating="13+" data-match="97% Match" data-category="TV Shows &amp; Series" data-group="tv" tabindex="0">
+            <img src="https://images.jdmagicbox.com/comp/jd_social/news/2018jul05/image-591-4afc07.jpg" alt="Avengers" loading="lazy" />
+            <span class="card-fallback">Avengers</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">Avengers</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Avengers"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Avengers to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Avengers"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Avengers"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">97% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Superhero • Action • Sci-Fi</div>
+            </div>
+          </article>
+          <article class="content-card" data-title="Money Heist S1" data-genres="Crime • Heist • Thriller" data-rating="16+" data-match="98% Match" data-category="TV Shows &amp; Series" data-group="tv" tabindex="0">
+            <img src="https://bollywoodnewscast.com/wp-content/uploads/2024/11/e28bf035b32ddb7b8a03947ee1af0960.jpg" alt="Money Heist S1" loading="lazy" />
+            <span class="card-fallback">Money Heist S1</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">Money Heist S1</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Money Heist S1"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Money Heist S1 to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Money Heist S1"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Money Heist S1"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">98% Match</span>
+                <span class="info-badge">16+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Crime • Heist • Thriller</div>
+            </div>
+          </article>
+          <article class="content-card" data-title="Touch Me Not" data-genres="Drama • Thriller" data-rating="16+" data-match="88% Match" data-category="TV Shows &amp; Series" data-group="tv" tabindex="0">
+            <img src="https://i.ytimg.com/vi/2o0o-7WJQfw/maxresdefault.jpg" alt="Touch Me Not" loading="lazy" />
+            <span class="card-fallback">Touch Me Not</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">Touch Me Not</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Touch Me Not"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Touch Me Not to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Touch Me Not"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Touch Me Not"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">88% Match</span>
+                <span class="info-badge">16+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Drama • Thriller</div>
+            </div>
+          </article>
+          <article class="content-card" data-title="Avatar" data-genres="Sci-Fi • Adventure" data-rating="13+" data-match="96% Match" data-category="TV Shows &amp; Series" data-group="tv" tabindex="0">
+            <img src="https://i.pinimg.com/736x/ca/d9/92/cad992f25a337b9ee4d742e9d7a4ffa5.jpg" alt="Avatar" loading="lazy" />
+            <span class="card-fallback">Avatar</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">Avatar</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play Avatar"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add Avatar to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like Avatar"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about Avatar"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">96% Match</span>
+                <span class="info-badge">13+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Sci-Fi • Adventure</div>
+            </div>
+          </article>
+          <article class="content-card" data-title="The Dark Knight" data-genres="Action • Crime • Drama" data-rating="16+" data-match="99% Match" data-category="TV Shows &amp; Series" data-group="tv" tabindex="0">
+            <img src="https://images-cdn.ubuy.co.in/651b547adec671093957a252-batman-the-dark-knight-framed-movie.jpg" alt="The Dark Knight" loading="lazy" />
+            <span class="card-fallback">The Dark Knight</span>
+            <span class="netflix-badge">N</span>
+            <div class="card-overlay">
+              <div class="overlay-title">The Dark Knight</div>
+              <div class="overlay-controls">
+                <button class="control-btn play-btn" aria-label="Play The Dark Knight"><i class="fa-solid fa-play"></i></button>
+                <button class="control-btn list-btn" aria-label="Add The Dark Knight to My List"><i class="fa-solid fa-plus"></i></button>
+                <button class="control-btn like-btn" aria-label="Like The Dark Knight"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button class="control-btn more-btn" aria-label="More info about The Dark Knight"><i class="fa-solid fa-chevron-down"></i></button>
+              </div>
+              <div class="overlay-info">
+                <span class="match">99% Match</span>
+                <span class="info-badge">16+</span>
+                <span class="info-badge">HD</span>
+              </div>
+              <div class="overlay-genres">Action • Crime • Drama</div>
+            </div>
+          </article>
+        </div>
+        <button class="handle handle-right" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    </main>
+
+    <!-- Details modal -->
+    <div class="modal" id="modal" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-art" id="modalArt"><span class="modal-art-title" id="modalTitle"></span></div>
+        <div class="modal-body">
+          <div class="modal-actions">
+            <button class="btn btn-play" id="modalPlay"><i class="fa-solid fa-play"></i> Play</button>
+            <button class="control-btn" id="modalList" aria-label="Toggle My List"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <div class="modal-meta"><span class="match" id="modalMatch"></span> <span class="info-badge" id="modalRating"></span> <span class="info-badge">HD</span></div>
+          <p class="modal-genres" id="modalGenres"></p>
+          <p class="modal-category" id="modalCategory"></p>
+          <p class="modal-status" id="modalStatus"></p>
+        </div>
+      </div>
     </div>
 
-    <!-- Footer Section -->
+    <!-- Video player -->
+    <div class="player" id="player" hidden>
+      <video id="playerVideo" playsinline></video>
+      <iframe id="playerFrame" title="Trailer" allow="autoplay; fullscreen; encrypted-media" allowfullscreen hidden></iframe>
+      <div class="player-top">
+        <button class="p-btn" id="playerBack" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></button>
+        <span class="player-title" id="playerTitle"></span>
+      </div>
+      <div class="player-error" id="playerError" hidden></div>
+      <div class="player-spinner" id="playerSpinner" hidden></div>
+      <div class="player-bar" id="playerBar">
+        <input type="range" id="pSeek" class="seek" min="0" max="1000" value="0" aria-label="Seek" />
+        <div class="player-row">
+          <button class="p-btn" id="pPlay" aria-label="Play/Pause"><i class="fa-solid fa-pause"></i></button>
+          <button class="p-btn" id="pBack10" aria-label="Back 10 seconds"><i class="fa-solid fa-rotate-left"></i></button>
+          <button class="p-btn" id="pFwd10" aria-label="Forward 10 seconds"><i class="fa-solid fa-rotate-right"></i></button>
+          <button class="p-btn" id="pMute" aria-label="Mute"><i class="fa-solid fa-volume-high"></i></button>
+          <input type="range" id="pVol" class="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+          <span class="p-time" id="pTime">0:00 / 0:00</span>
+          <span class="spacer"></span>
+          <button class="p-btn" id="pFull" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
     <footer class="footer">
       <div class="footer-content">
-        <div class="footer-top">
-          <div class="social-links">
-            <a href="#" class="social-link"
-              ><i class="fab fa-facebook-f"></i
-            ></a>
-            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
-          </div>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
-
         <div class="footer-links">
-          <div class="footer-column">
-            <ul>
-              <li><a href="#">Audio Description</a></li>
-              <li><a href="#">Investor Relations</a></li>
-              <li><a href="#">Legal Notices</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <ul>
-              <li><a href="#">Help Center</a></li>
-              <li><a href="#">Jobs</a></li>
-              <li><a href="#">Cookie Preferences</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <ul>
-              <li><a href="#">Gift Cards</a></li>
-              <li><a href="#">Terms of Use</a></li>
-              <li><a href="#">Corporate Information</a></li>
-            </ul>
-          </div>
-          <div class="footer-column">
-            <ul>
-              <li><a href="#">Media Center</a></li>
-              <li><a href="#">Privacy</a></li>
-              <li><a href="#">Contact Us</a></li>
-            </ul>
-          </div>
+          <ul><li><a href="#">Audio Description</a></li><li><a href="#">Investor Relations</a></li><li><a href="#">Legal Notices</a></li></ul>
+          <ul><li><a href="#">Help Center</a></li><li><a href="#">Jobs</a></li><li><a href="#">Cookie Preferences</a></li></ul>
+          <ul><li><a href="#">Gift Cards</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Corporate Information</a></li></ul>
+          <ul><li><a href="#">Media Center</a></li><li><a href="#">Privacy</a></li><li><a href="#">Contact Us</a></li></ul>
         </div>
-
-        <div class="footer-bottom">
-          <button class="service-code">Service Code</button>
-          <p class="copyright">© 1997-2024 Netflix, Inc.</p>
-        </div>
+        <button class="service-code">Service Code</button>
+        <p class="copyright">&copy; 1997-2026 Netflix, Inc. (Practice clone for learning purposes)</p>
       </div>
     </footer>
 
